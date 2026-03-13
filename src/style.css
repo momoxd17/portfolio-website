@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-50 antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full;
+}
+
+.glass {
+  @apply bg-slate-900/50 border border-slate-700/60 backdrop-blur-xl;
+}
+
+.glass-soft {
+  @apply bg-slate-900/40 border border-slate-800/60 backdrop-blur-lg;
+}
+
+.gradient-ring {
+  background: radial-gradient(
+    circle at top,
+    rgba(56, 189, 248, 0.45),
+    transparent 70%
+  );
+}
+
+body.is-touch * {
+  cursor: auto !important;
+}
