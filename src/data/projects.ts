@@ -16,9 +16,9 @@ export const projects: Project[] = [
     description:
       "A production-ready pharmacy website with real users, optimized for clarity, trust, and fast browsing.",
     tech: ["React", "Tailwind CSS", "JavaScript"],
-    image: "/images/pharmacy.jpg",
-    liveUrl: "https://your-pharmacy-domain.com",
-    codeUrl: "https://github.com/yourname/pharmacy-site",
+    image: "/public/screenshot 2026-03-16 at 12.00.02 PM.png",
+    liveUrl: "https://vita-wise.com/",
+    codeUrl: "https://github.com/12365Zeedan/tebwdawaa",
     highlight: "Real-world production project"
   },
   {
@@ -26,10 +26,10 @@ export const projects: Project[] = [
     title: "LMS Platform",
     description:
       "A learning management system where students can access structured educational content and track progress.",
-    tech: ["React", "Next.js"],
-    image: "/images/lms.jpg",
-    liveUrl: "https://your-lms-demo.com",
-    codeUrl: "https://github.com/yourname/lms-platform",
+    tech: ["React", "Node.js", "MongoDB" , "Express.js" , "Tailwind"],
+    image: "/public/screenshot 2026-03-16 at 12.00.02 PM.png",
+    liveUrl: "https://lms-kappa-ashen.vercel.app/",
+    codeUrl: "https://github.com/momoxd17/lms",
     highlight: "Learning journeys & content delivery"
   },
   {
@@ -38,9 +38,9 @@ export const projects: Project[] = [
     description:
       "A modern portfolio focused on motion, storytelling, and a premium product-like presentation.",
     tech: ["React", "TypeScript", "Tailwind", "Framer Motion"],
-    image: "/images/portfolio.jpg",
-    liveUrl: "https://your-portfolio.com",
-    codeUrl: "https://github.com/yourname/developer-portfolio",
+    image: "/public/screenshot 2026-03-16 at 12.00.02 PM.png",
+    liveUrl: "https://portfolio-website-seven-pi-14.vercel.app/",
+    codeUrl: "https://github.com/momoxd17/portfolio-website",
     highlight: "High-end personal brand"
   }
 ];

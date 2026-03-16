@@ -40,7 +40,7 @@ export function HeroSection() {
         >
           <motion.div variants={fadeInUp} className="space-y-7">
             <p className="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-900/70 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-300">
-              Frontend Developer & UI Motion
+              Frontend Developer
             </p>
             <div className="space-y-4">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight tracking-tight">

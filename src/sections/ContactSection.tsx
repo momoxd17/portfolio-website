@@ -5,22 +5,55 @@ import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
 import { fadeInUp, staggerContainer } from "@/lib/motion";
 import { SECTION_IDS } from "@/lib/sections";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 
 const iconMap: Record<string, JSX.Element> = {
   github: <Github className="h-4 w-4" />,
   linkedin: <Linkedin className="h-4 w-4" />,
-  email: <Mail className="h-4 w-4" />
+  email: <Mail className="h-4 w-4" />,
+  phone: <Phone className="h-4 w-4" />
 };
 
 export function ContactSection() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
+  const handleSubmit: React.FormEventHandler<HTMLFormElement> = async (e) => {
     e.preventDefault();
+    setError(null);
     setStatus("sending");
-    setTimeout(() => setStatus("sent"), 800);
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+    if (!accessKey) {
+      setError("Missing Web3Forms key. Add VITE_WEB3FORMS_KEY to your .env file.");
+      setStatus("error");
+      return;
+    }
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    formData.append("access_key", accessKey);
+    formData.append("subject", "New message from portfolio");
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+      const data = (await res.json()) as { success?: boolean; message?: string };
+
+      if (res.ok && data?.success) {
+        setStatus("sent");
+        form.reset();
+      } else {
+        setError(data?.message ?? "Message failed to send. Please try again.");
+        setStatus("error");
+      }
+    } catch {
+      setError("Network error. Please try again.");
+      setStatus("error");
+    }
   };
 
   return (
@@ -59,7 +92,7 @@ export function ContactSection() {
                   />
                 </div>
                 <div className="space-y-1.5 text-sm">
-                  <label className="text-xs text-slate-300" htmlFor="email">
+                  <label className="text-xs text-slate-300" htmlFor="email" >
                     Email
                   </label>
                   <input
@@ -90,17 +123,22 @@ export function ContactSection() {
                   type="submit"
                   size="lg"
                   data-cursor="interactive"
-                  disabled={status !== "idle"}
+                  disabled={status === "sending"}
                 >
                   {status === "idle" && "Send Message"}
                   {status === "sending" && "Sending…"}
                   {status === "sent" && "Sent ✓"}
+                  {status === "error" && "Try Again"}
                 </Button>
-                <p className="text-[11px] text-slate-400 max-w-xs">
-                  This form is front-end only. Hook it up to your preferred email service
-                  or API.
-                </p>
               </div>
+              {status === "error" && error && (
+                <p className="text-xs text-rose-300">{error}</p>
+              )}
+              {status === "sent" && (
+                <p className="text-xs text-emerald-300">
+                  Message sent successfully. I’ll get back to you soon.
+                </p>
+              )}
             </div>
           </motion.form>
 

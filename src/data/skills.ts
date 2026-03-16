@@ -6,8 +6,7 @@ export const skillGroups = [
       { name: "CSS", level: 88 },
       { name: "JavaScript", level: 86 },
       { name: "React", level: 88 },
-      { name: "Next.js", level: 80 },
-      { name: "TypeScript", level: 82 },
+      { name: "TypeScript", level: 70 },
       { name: "Tailwind CSS", level: 90 }
     ]
   },
@@ -16,7 +15,6 @@ export const skillGroups = [
     skills: [
       { name: "Git & GitHub", level: 85 },
       { name: "VS Code", level: 92 },
-      { name: "Figma", level: 78 },
       { name: "Framer Motion", level: 80 }
     ]
   },

@@ -10,7 +10,6 @@ const skills = [
   "CSS",
   "JavaScript",
   "React",
-  "Next.js",
   "Tailwind",
   "TypeScript",
   "Git"
